@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habibi Motorsports — Precision Rebuilt Transmissions | Clayton, NC</title>
+<meta name="description" content="Habibi Motorsports rebuilds automatic and performance transmissions in Clayton, NC.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C9A84C;--red:#C0392B;--red2:#E74C3C;--green:#1a6b3a;--dark:#0A0A0A;--dark2:#111;--dark3:#1A1A1A;--dark4:#222;--text:#F0EDE8;--muted:#777;--border:rgba(201,168,76,0.18)}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden;margin:0;padding:0}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px;background:rgba(10,10,10,0.98);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:3px;color:var(--gold);cursor:pointer}
+.nav-logo span{color:var(--text)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.7rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.nav-phone{font-family:'Barlow Condensed',sans-serif;font-size:.76rem;font-weight:600;color:var(--muted)}
+.nav-cta{background:var(--red);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;padding:.38rem 1rem;cursor:pointer;transition:background .2s}
+.nav-cta:hover{background:var(--red2)}
+.page{display:none}.page.active{display:block}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.2rem 2rem 2rem;overflow:hidden;background:var(--dark)}
+.hero-grid{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(201,168,76,0.03) 0,rgba(201,168,76,0.03) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(0deg,rgba(201,168,76,0.03) 0,rgba(201,168,76,0.03) 1px,transparent 1px,transparent 80px);pointer-events:none}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 40%,rgba(192,57,43,0.13) 0%,transparent 68%);pointer-events:none}
+.hero-top-line{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.hero-content{position:relative;z-index:1;width:100%}
+.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:5px;text-transform:uppercase;color:var(--red2);font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:24px;height:1px;background:var(--red2)}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,6.5rem);line-height:.9;letter-spacing:4px;color:var(--text);margin-bottom:1rem}
+.hero-h1 .gold{color:var(--gold)}.hero-h1 .red{color:var(--red2)}
+.hero-sub{max-width:460px;margin:0 auto 1.8rem;font-size:.9rem;color:var(--muted);line-height:1.7}
+.hero-btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn-red{background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:2.5px;border:none;padding:.75rem 1.8rem;cursor:pointer;transition:background .2s,transform .15s}
+.btn-red:hover{background:var(--red2);transform:translateY(-1px)}
+.btn-gold-ol{background:transparent;color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:2.5px;border:1.5px solid var(--gold);padding:.75rem 1.8rem;cursor:pointer;transition:all .2s}
+.btn-gold-ol:hover{background:var(--gold);color:var(--dark);transform:translateY(-1px)}
+.hero-stats{display:inline-flex;border:1px solid var(--border);background:var(--dark3)}
+.stat{text-align:center;padding:.85rem 1.6rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--gold);letter-spacing:2px}
+.stat-label{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.marquee-wrap{background:var(--red);padding:.42rem 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-block;animation:ticker 28s linear infinite}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.m-item{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff;margin:0 1.4rem;display:inline-block}
+.m-dot{display:inline-block;width:3px;height:3px;background:rgba(255,255,255,0.4);border-radius:50%;vertical-align:middle}
+.sec{padding:2.2rem 2rem}.sec-alt{padding:2.2rem 2rem;background:var(--dark2)}
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-size:.63rem;letter-spacing:4px;text-transform:uppercase;color:var(--red2);font-weight:700;margin-bottom:.35rem}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,3.5vw,2.4rem);letter-spacing:3px;color:var(--text);margin-bottom:.2rem}
+.sec-title .gold{color:var(--gold)}
+.divider{width:40px;height:3px;background:var(--red);margin:.6rem 0 .9rem}
+.sec-sub{font-size:.82rem;color:var(--muted);line-height:1.65;max-width:430px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:center}
+.about-img{position:relative;background:linear-gradient(135deg,#1a1a1a,#2a1010,#111);height:210px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);overflow:hidden;font-size:4.5rem;color:rgba(201,168,76,0.1)}
+.about-img::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(201,168,76,0.03) 0,rgba(201,168,76,0.03) 1px,transparent 1px,transparent 20px)}
+.about-accent{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
+.about-list{list-style:none;margin-top:.8rem;display:flex;flex-direction:column;gap:.4rem}
+.about-list li{display:flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--muted)}
+.about-list li::before{content:'';display:block;width:14px;height:2px;background:var(--gold);flex-shrink:0}
+.about-list li span{color:var(--text)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.2rem}
+.why-card{background:var(--dark3);border:1px solid var(--border);padding:1rem;border-top:3px solid transparent;transition:border-top-color .2s}
+.why-card:hover{border-top-color:var(--red)}
+.why-icon{font-size:1.2rem;margin-bottom:.5rem}
+.why-title{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);margin-bottom:.25rem}
+.why-desc{font-size:.73rem;color:var(--muted);line-height:1.55}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:1.2rem}
+.step{padding:1rem;border:1px solid var(--border);border-right:none;background:var(--dark3);position:relative}
+.step:last-child{border-right:1px solid var(--border)}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:rgba(201,168,76,0.1);line-height:1;margin-bottom:.3rem}
+.step-title{font-family:'Barlow Condensed',sans-serif;font-size:.83rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);margin-bottom:.2rem}
+.step-desc{font-size:.71rem;color:var(--muted);line-height:1.5}
+.step-arrow{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:18px;height:18px;background:var(--red);display:flex;align-items:center;justify-content:center;z-index:2;font-size:.55rem;color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem;align-items:start;margin-top:1.2rem}
+.contact-detail{display:flex;gap:.6rem;margin-bottom:.85rem;align-items:flex-start}
+.c-icon{font-size:.9rem;flex-shrink:0;margin-top:.05rem}
+.c-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.1rem}
+.c-val{font-size:.82rem;color:var(--text)}
+.form-group{margin-bottom:.65rem}
+.form-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;display:block;margin-bottom:.28rem}
+.form-label .req{color:var(--red2)}
+.form-input{width:100%;background:var(--dark4);color:var(--text);border:1px solid var(--border);padding:.6rem .8rem;font-family:'Barlow',sans-serif;font-size:.83rem;transition:border-color .2s}
+.form-input:focus{outline:none;border-color:var(--gold)}
+.form-input::placeholder{color:var(--muted)}
+textarea.form-input{min-height:80px;resize:vertical}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
+.form-submit{width:100%;background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:3px;border:none;padding:.75rem;cursor:pointer;transition:background .2s;margin-top:.25rem}
+.form-submit:hover{background:var(--red2)}
+.footer{background:var(--dark);border-top:1px solid var(--border);padding:1.2rem 2rem}
+.footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:.9rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:var(--gold)}
+.footer-logo span{color:var(--muted)}
+.footer-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.footer-links a{font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;cursor:pointer}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+.footer-copy{font-size:.66rem;color:var(--muted)}
+.shop-hero{background:var(--dark2);padding:1.6rem 2rem 1.2rem;border-bottom:1px solid var(--border)}
+.shop-filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.9rem}
+.filter-btn{background:var(--dark4);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--border);padding:.35rem .9rem;cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;padding:1.6rem 2rem}
+.prod-card{background:var(--dark3);border:1px solid var(--border);overflow:hidden;transition:border-color .2s,transform .2s}
+.prod-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-3px)}
+.prod-card-img{width:100%;height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:2.5rem;color:rgba(255,255,255,0.1)}
+.prod-card-img::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(201,168,76,0.03) 0,rgba(201,168,76,0.03) 1px,transparent 1px,transparent 20px)}
+.prod-badge{position:absolute;top:.6rem;left:.6rem;font-family:'Barlow Condensed',sans-serif;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:.16rem .5rem;z-index:2}
+.b-red{background:var(--red);color:#fff}.b-gold{background:var(--gold);color:var(--dark)}
+.prod-body{padding:1rem}
+.prod-name{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;color:var(--text);margin-bottom:.12rem}
+.prod-fits{font-size:.65rem;color:var(--gold);letter-spacing:.5px;margin-bottom:.3rem;font-weight:600}
+.prod-desc{font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:.7rem}
+.prod-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold)}
+.prod-price sub{font-family:'Barlow',sans-serif;font-size:.6rem;color:var(--muted);font-weight:400;vertical-align:baseline}
+.config-section{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)}
+.config-lbl{font-size:.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.4rem}
+.warranty-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:.28rem;margin-bottom:.7rem}
+.w-btn{background:var(--dark4);border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;padding:.42rem .15rem;cursor:pointer;transition:all .2s;text-align:center;line-height:1.2}
+.w-btn:hover{border-color:rgba(201,168,76,0.4);color:var(--text)}
+.w-btn.sel{background:rgba(201,168,76,0.1);border-color:var(--gold);color:var(--gold)}
+.w-btn .w-sub{display:block;font-family:'Barlow',sans-serif;font-size:.55rem;font-weight:400;color:var(--muted);margin-top:.06rem}
+.w-btn.sel .w-sub{color:rgba(201,168,76,0.7)}
+.labor-row{display:flex;align-items:flex-start;gap:.55rem;background:var(--dark4);border:1px solid var(--border);padding:.7rem;cursor:pointer;margin-bottom:.75rem;transition:border-color .2s}
+.labor-row:hover{border-color:rgba(201,168,76,0.3)}
+.labor-row.on{border-color:var(--gold);background:rgba(201,168,76,0.05)}
+.chk{width:14px;height:14px;border:1.5px solid var(--border);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.labor-row.on .chk{background:var(--gold);border-color:var(--gold)}
+.chk-mark{font-size:.5rem;color:var(--dark);font-weight:700;display:none}
+.labor-row.on .chk-mark{display:block}
+.labor-info-title{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+.labor-info-desc{font-size:.65rem;color:var(--muted);line-height:1.4;margin:.1rem 0}
+.labor-price-tag{font-family:'Bebas Neue',sans-serif;font-size:.85rem;color:var(--gold)}
+.total-row{display:flex;justify-content:space-between;align-items:flex-end;padding-top:.75rem;border-top:1px solid var(--border)}
+.total-lbl{font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.06rem}
+.total-val{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--gold)}
+.add-btn{background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:2px;border:none;padding:.6rem 1.1rem;cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap}
+.add-btn:hover{background:var(--red2);transform:scale(1.03)}
+.add-btn.added{background:#1a6b3a}
+.perf-card{background:linear-gradient(135deg,var(--dark3),#1a0505);border:1px solid rgba(192,57,43,0.3)}
+.perf-card:hover{border-color:rgba(192,57,43,0.6);transform:translateY(-3px)}
+.perf-cta-btn{width:100%;background:transparent;color:var(--red2);font-family:'Bebas Neue',sans-serif;font-size:.88rem;letter-spacing:2px;border:1.5px solid var(--red2);padding:.65rem;cursor:pointer;margin-top:.85rem;transition:all .2s}
+.perf-cta-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.summary-row{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:.5rem;align-items:center}
+.summary-row.grand-total{border-top:2px solid var(--gold);padding-top:.8rem;margin-top:.5rem}
+.summary-row.grand-total .label{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:1px;color:var(--text)}
+.summary-row.grand-total .val{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold)}
+.summary-row .tax{color:#f0c040}
+.summary-row .surcharge{color:var(--red2)}
+.summary-row .savings{color:#4caf50}
+.summary-divider{border:none;border-top:1px solid var(--border);margin:.5rem 0}
+.tag-green{background:rgba(76,175,80,0.15);color:#4caf50;border:1px solid rgba(76,175,80,0.3)}
+.tag-gold{background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.3)}
+.checkout-form{background:var(--dark2);border:1px solid var(--border);padding:1.4rem}
+.form-section-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:var(--gold);margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.vin-note{font-size:.68rem;color:var(--muted);margin-top:.25rem;line-height:1.4}
+.card-fields{background:var(--dark4);border:1px solid var(--border);padding:1rem;margin-top:.8rem}
+.card-fields-title{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.7rem}
+.success-page{text-align:center;padding:3rem 2rem;max-width:600px;margin:0 auto}
+.success-icon{font-size:3rem;margin-bottom:1rem}
+.success-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--gold);margin-bottom:.5rem}
+.success-sub{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.success-order{background:var(--dark3);border:1px solid var(--border);padding:1.2rem;text-align:left;margin-bottom:1.5rem}
+[hidden]{display:none!important}
+.pic-name{position:relative;z-index:1;font-family:'Bebas Neue',sans-serif;font-size:5rem;line-height:1;letter-spacing:5px;color:var(--gold);text-align:center}
+.pic-name small{display:block;font-size:1.3rem;letter-spacing:4px;color:var(--text);margin-top:.4rem}
+.shop-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.rq{margin:auto;width:min(600px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);background:var(--dark2);color:var(--text);border:1px solid var(--gold);padding:0;overflow-y:auto}
+.rq::backdrop{background:rgba(0,0,0,.8)}
+.rq-head{position:sticky;top:0;z-index:2;background:var(--dark2);display:flex;justify-content:space-between;align-items:flex-start;padding:1.1rem 1.3rem .8rem;border-bottom:1px solid var(--border)}
+.rq-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:2px;line-height:1;font-weight:400}
+.rq-x{background:none;border:none;color:var(--text);font-size:1.1rem;width:44px;height:44px;cursor:pointer;margin:-.4rem -.6rem 0 0}
+.rq-body{padding:1.1rem 1.3rem 1.3rem}
+.rq-types{display:grid;grid-template-columns:repeat(3,1fr);gap:.28rem;margin-bottom:1rem}
+.rq-types .w-btn{padding:.7rem .3rem;font-size:.78rem}
+.rq-labor{display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.45;margin:.2rem 0 .9rem;cursor:pointer}
+.rq-labor input{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
+.rq-est{background:var(--dark3);border:1px solid var(--border);padding:.8rem 1rem;margin-bottom:1.2rem;font-size:.8rem}
+.rq-est>div{display:flex;justify-content:space-between;padding:.12rem 0;color:#aaa}
+.rq-est .rq-tot{color:var(--gold);font-weight:600;font-size:.95rem;border-top:1px solid var(--border);margin-top:.4rem;padding-top:.5rem}
+.rq-vin{letter-spacing:2px;text-transform:uppercase}
+.rq-honey{position:absolute;left:-9999px}
+.rq-err{color:#ff8a7d;font-size:.82rem;line-height:1.5}
+.rq-err:not(:empty){margin:.4rem 0 .6rem}
+.form-input.bad{border-color:var(--red2)}
+.form-submit:disabled{opacity:.6;cursor:wait}
+.rq-text{width:100%;background:none;color:var(--gold);border:1.5px solid var(--gold);font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:3px;padding:.7rem;cursor:pointer;margin-top:.6rem}
+.rq-done{padding:2.2rem 1.5rem;text-align:center}
+.rq-pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;background:var(--dark3);border:1px solid var(--border);padding:1rem;margin-bottom:1.3rem;font:400 .8rem/1.6 'Barlow',sans-serif}
+.success-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--gold);margin-bottom:.5rem}
+.success-sub{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.card-btns{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.8rem}
+.card-btns .add-btn{grid-column:1/-1;padding:.75rem;font-size:.95rem}
+.card-btns .add-btn:hover{transform:none}
+.sm-btn{background:none;color:var(--gold);border:1px solid var(--gold);font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:1.5px;padding:.6rem .3rem;cursor:pointer}
+.sm-btn:hover{background:var(--gold);color:var(--dark)}
+.test-bar{background:var(--gold);color:#000;text-align:center;font-size:.78rem;font-weight:600;padding:.45rem 1rem}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.price-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem;align-items:center}
+.pc{list-style:none;display:grid;gap:.55rem;background:var(--dark3);border:1px solid var(--border);padding:1.3rem}
+.pc-row{display:grid;grid-template-columns:9.5rem 1fr 4.6rem;gap:.9rem;align-items:center;color:#aaa;font-size:.85rem}
+.pc-track{display:block}.pc-bar{display:block;height:14px;background:#4a4a4a}
+.pc-price{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:1px;text-align:right}
+.pc-row.us{color:var(--gold);font-weight:600;padding-bottom:.8rem;margin-bottom:.3rem;border-bottom:1px solid var(--border)}
+.pc-row.us .pc-bar{height:30px;background:linear-gradient(90deg,var(--red),var(--red2))}
+.pc-row.us .pc-price{font-size:2rem}
+.pc-note{font-size:.75rem;color:#999;line-height:1.6;max-width:95ch;margin-top:1.1rem}
+@media(max-width:700px){.price-grid{grid-template-columns:1fr;gap:1.4rem}.pc{padding:1rem}.pc-row{grid-template-columns:1fr auto;gap:.15rem .8rem}.pc-track{grid-column:1/-1;grid-row:2}.about-grid,.contact-grid,.form-grid-2,.form-row-2{grid-template-columns:1fr}.form-grid-2,.form-row-2{gap:0}.why-grid{grid-template-columns:1fr 1fr}.process-steps{grid-template-columns:1fr 1fr}.step-arrow{display:none}.hero-stats{display:grid;grid-template-columns:1fr 1fr}.stat{padding:.7rem 1.1rem}.nav-phone{display:none}
+.nav{flex-wrap:wrap;height:auto;padding:.5rem 1rem 0}.nav-logo{font-size:1.05rem;letter-spacing:1.5px}.nav-cta{padding:.5rem .7rem;letter-spacing:1px}.nav-links{order:3;width:100%;justify-content:space-between;gap:0}.nav-links a{display:block;padding:.75rem .3rem}.sec,.sec-alt,.shop-grid,.shop-hero{padding-left:1rem;padding-right:1rem}.form-input{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="test-bar" id="test-bar" hidden>TEST SITE: requests are not sent yet. Phone and email shown are placeholders.</div>
+
+<div class="nav">
+  <div class="nav-logo" onclick="showPage('home')">HABIBI <span>MOTORSPORTS</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('shop')" id="nav-shop">Shop</a></li>
+    <li><a onclick="showPage('home');setTimeout(()=>document.getElementById('why-sec').scrollIntoView({behavior:'smooth'}),80)">Why Us</a></li>
+    <li><a onclick="showPage('home');setTimeout(()=>document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'}),80)">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-phone js-phone">(919) 555-0100</span>
+    <button class="nav-cta" onclick="showPage('home');setTimeout(()=>document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'}),80)">GET A QUOTE</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-grid"></div><div class="hero-glow"></div><div class="hero-top-line"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Clayton, NC &nbsp;·&nbsp; Precision Rebuilt Transmissions</div>
+      <h1 class="hero-h1">BUILT FOR<br><span class="gold">POWER.</span><br>BUILT TO<br><span class="red">LAST.</span></h1>
+      <p class="hero-sub">Habibi Motorsports rebuilds automatic and performance transmissions. Every unit is hand-built, tested, and backed by a 6-month warranty. Without the outrageous pricing.</p>
+      <div class="hero-btns">
+        <button class="btn-red" onclick="showPage('shop')">SHOP TRANSMISSIONS</button>
+        <button class="btn-gold-ol" onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">GET A FREE QUOTE</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Units Rebuilt</div></div>
+        <div class="stat"><div class="stat-num">3 YR</div><div class="stat-label">Max Warranty</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Tested</div></div>
+        <div class="stat"><div class="stat-num">NC</div><div class="stat-label">Local &amp; Trusted</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee-wrap"><div class="marquee-inner"><span class="m-item">10R80</span><span class="m-dot"></span><span class="m-item">10L80</span><span class="m-dot"></span><span class="m-item">10L90</span><span class="m-dot"></span><span class="m-item">10R140</span><span class="m-dot"></span><span class="m-item">6L80</span><span class="m-dot"></span><span class="m-item">8F35</span><span class="m-dot"></span><span class="m-item">8L90</span><span class="m-dot"></span><span class="m-item">Performance Builds</span><span class="m-dot"></span><span class="m-item">Clayton NC</span><span class="m-dot"></span><span class="m-item">10R80</span><span class="m-dot"></span><span class="m-item">10L80</span><span class="m-dot"></span><span class="m-item">10L90</span><span class="m-dot"></span><span class="m-item">10R140</span><span class="m-dot"></span><span class="m-item">6L80</span><span class="m-dot"></span><span class="m-item">8F35</span><span class="m-dot"></span><span class="m-item">8L90</span><span class="m-dot"></span><span class="m-item">Performance Builds</span><span class="m-dot"></span><span class="m-item">Clayton NC</span><span class="m-dot"></span></div></div>
+  <div class="sec" id="price-sec">
+    <div class="price-grid">
+      <div>
+        <div class="sec-tag">Straight Pricing</div>
+        <h2 class="sec-title">WHY PAY <span class="gold">MORE?</span></h2>
+        <div class="divider"></div>
+        <p class="sec-sub">Our Ford 10R80 rebuild starts at $3,000 with a 6-month / 6,000-mile warranty. That beats all five online sellers we checked, by $530 to $1,828.</p>
+        <button class="btn-red" style="margin-top:1.2rem" onclick="showPage('shop')">SEE ALL PRICES</button>
+      </div>
+      <ul class="pc" aria-label="Ford 10R80 price comparison"><li class="pc-row us"><span class="pc-who">Habibi Motorsports</span><span class="pc-track"><span class="pc-bar" style="width:62.1%"></span></span><span class="pc-price">$3,000</span></li><li class="pc-row"><span class="pc-who">Online seller</span><span class="pc-track"><span class="pc-bar" style="width:73.1%"></span></span><span class="pc-price">$3,530</span></li><li class="pc-row"><span class="pc-who">Online seller</span><span class="pc-track"><span class="pc-bar" style="width:82.3%"></span></span><span class="pc-price">$3,975</span></li><li class="pc-row"><span class="pc-who">Online seller</span><span class="pc-track"><span class="pc-bar" style="width:82.8%"></span></span><span class="pc-price">$3,999</span></li><li class="pc-row"><span class="pc-who">Online seller</span><span class="pc-track"><span class="pc-bar" style="width:89.0%"></span></span><span class="pc-price">$4,299</span></li><li class="pc-row"><span class="pc-who">Online seller</span><span class="pc-track"><span class="pc-bar" style="width:100.0%"></span></span><span class="pc-price">$4,828</span></li></ul>
+    </div>
+    <p class="pc-note">Prices five online sellers listed on December 28, 2026 for a remanufactured 10R80, before tax and core deposits. Vehicle fit, warranty length and included parts vary by seller, and some include a torque converter. We replace yours if it needs it. Longer warranty coverage and installation cost extra.</p>
+  </div>
+  <div class="sec-alt">
+    <div class="about-grid">
+      <div class="about-img"><div class="about-accent"></div><div class="pic-name">500+<small>Units Rebuilt</small></div></div>
+      <div>
+        <div class="sec-tag">About Us</div>
+        <h2 class="sec-title">WHO WE <span class="gold">ARE</span></h2>
+        <div class="divider"></div>
+        <p class="sec-sub">Habibi Motorsports is a Clayton, NC transmission specialist. We rebuild every unit from the ground up using OEM and upgraded components built for street, track, and everything in between.</p>
+        <ul class="about-list">
+          <li><span>Full disassembly &amp; rebuild on every unit</span></li>
+          <li><span>OEM and performance-grade components</span></li>
+          <li><span>On-site drop-off installation available</span></li>
+          <li><span>Performance builds quoted per application</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sec" id="why-sec">
+    <div class="sec-tag">Why Habibi</div>
+    <h2 class="sec-title">THE <span class="gold">DIFFERENCE</span></h2>
+    <div class="divider"></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">⚙️</div><div class="why-title">Full Rebuild</div><div class="why-desc">Fully disassembled and rebuilt. Torque converter replaced when it needs it.</div></div>
+      <div class="why-card"><div class="why-icon">🔬</div><div class="why-title">Tested Before Ship</div><div class="why-desc">Every unit tested to full spec before leaving the shop.</div></div>
+      <div class="why-card"><div class="why-icon">🛡️</div><div class="why-title">Up to 36/36 Warranty</div><div class="why-desc">6 months / 6,000 miles included. Upgrade up to 3 years / 36,000 miles.</div></div>
+      <div class="why-card"><div class="why-icon">🏁</div><div class="why-title">Performance Builds</div><div class="why-desc">Built for real power — drag, road course, and street.</div></div>
+      <div class="why-card"><div class="why-icon">🔧</div><div class="why-title">Drop-Off Install</div><div class="why-desc">We pull and install on-site for $750 on most vehicles. Fluid and programming included.</div></div>
+      <div class="why-card"><div class="why-icon">📍</div><div class="why-title">Local NC Shop</div><div class="why-desc">Clayton, NC. Real people, real accountability.</div></div>
+    </div>
+  </div>
+  <div class="sec-alt">
+    <div class="sec-tag">How It Works</div>
+    <h2 class="sec-title">THE <span class="gold">PROCESS</span></h2>
+    <div class="divider"></div>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">01</div><div class="step-title">Request or Quote</div><div class="step-desc">Pick your unit and options online, then send us a request.</div><div class="step-arrow">→</div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-title">Full Disassembly</div><div class="step-desc">Torn down, cleaned, inspected. Every wear item replaced.</div><div class="step-arrow">→</div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-title">Rebuild &amp; Test</div><div class="step-desc">Reassembled with OEM or upgraded parts and fully tested.</div><div class="step-arrow">→</div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-title">Install or Ship</div><div class="step-desc">Drop off for install or receive your unit ready to drop in.</div></div>
+    </div>
+  </div>
+  <div class="sec" id="contact-sec">
+    <div class="sec-tag">Contact</div>
+    <h2 class="sec-title">GET IN <span class="gold">TOUCH</span></h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div>
+        <p style="font-size:.8rem;color:var(--muted);line-height:1.65;margin-bottom:1.2rem">Question about your application, need a performance quote, or ready to order? We'll get back to you fast.</p>
+        <div class="contact-detail"><span class="c-icon">📍</span><div><div class="c-label">Location</div><div class="c-val">Clayton, NC</div></div></div>
+        <div class="contact-detail"><span class="c-icon">📞</span><div><div class="c-label">Phone</div><div class="c-val js-phone">(919) 555-0100</div></div></div>
+        <div class="contact-detail"><span class="c-icon">✉️</span><div><div class="c-label">Email</div><div class="c-val js-email">info@habibimotorsports.com</div></div></div>
+        <div class="contact-detail"><span class="c-icon">🕐</span><div><div class="c-label">Hours</div><div class="c-val">Mon–Fri 8AM–6PM · Sat 9AM–2PM</div></div></div>
+      </div>
+      <div>
+        <div class="form-row-2">
+          <div class="form-group"><label class="form-label" for="c-first">First Name</label><input class="form-input" id="c-first" autocomplete="given-name" placeholder="First" type="text"></div>
+          <div class="form-group"><label class="form-label" for="c-last">Last Name</label><input class="form-input" id="c-last" autocomplete="family-name" placeholder="Last" type="text"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="c-email">Email</label><input class="form-input" id="c-email" autocomplete="email" placeholder="you@email.com" type="email"></div>
+        <div class="form-group"><label class="form-label" for="c-phone">Phone</label><input class="form-input" id="c-phone" autocomplete="tel" placeholder="(919) 555-0000" type="tel"></div>
+        <div class="form-group"><label class="form-label" for="c-vehicle">Vehicle &amp; Application</label><input class="form-input" id="c-vehicle" autocomplete="off" placeholder="e.g. 2021 Mustang GT, street/strip"></div>
+        <div class="form-group"><label class="form-label" for="c-msg">Message</label><textarea class="form-input" id="c-msg" autocomplete="off" placeholder="Tell us what you need..."></textarea></div>
+        <div class="rq-err" id="c-err" role="status"></div><button class="form-submit" id="c-send" onclick="sendContact()">SEND MESSAGE</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-top">
+      <div><div class="footer-logo">HABIBI <span>MOTORSPORTS</span></div><div style="font-size:.67rem;color:var(--muted);margin-top:.15rem">Precision Rebuilt Transmissions · Clayton, NC</div></div>
+      <div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('shop')">Shop</a><a onclick="document.getElementById('why-sec').scrollIntoView({behavior:'smooth'})">Why Us</a><a onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 Habibi Motorsports · All rights reserved</div><div style="font-size:.66rem;color:rgba(201,168,76,0.35)">Built for performance.</div></div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <div class="shop-hero">
+    <div class="sec-tag">Shop</div>
+    <h2 class="sec-title">OUR <span class="gold">TRANSMISSIONS</span></h2>
+    <div class="divider"></div>
+    <p class="sec-sub">Pick your transmission and options, then send us a request. We'll get back to you to confirm price and timing. Diesels and 250 / 2500-series trucks and up are quoted individually.</p>
+    <div class="shop-filters">
+      <button class="filter-btn active" onclick="filterShop('all',this)">All Units</button>
+      <button class="filter-btn" onclick="filterShop('ford',this)">Ford</button>
+      <button class="filter-btn" onclick="filterShop('gm',this)">GM</button>
+      <button class="filter-btn" onclick="filterShop('performance',this)">Performance</button>
+    </div>
+  </div>
+  <div class="shop-grid" id="shop-grid"></div>
+  <div class="footer">
+    <div class="footer-top">
+      <div><div class="footer-logo">HABIBI <span>MOTORSPORTS</span></div></div>
+      <div class="footer-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('shop')">Shop</a><a onclick="showPage('home');setTimeout(()=>document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'}),80)">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 Habibi Motorsports · All rights reserved</div></div>
+  </div>
+</div>
+
+<!-- REQUEST FORM -->
+<dialog class="rq" id="rq" aria-labelledby="rq-title">
+  <form id="rq-form" novalidate>
+    <div class="rq-head">
+      <div><div class="sec-tag" id="rq-tag">Request</div><h2 class="rq-title" id="rq-title"></h2></div>
+      <button type="button" class="rq-x" onclick="closeRequest()" aria-label="Close">✕</button>
+    </div>
+    <div class="rq-body">
+      <div class="config-lbl">What do you need?</div>
+      <div class="rq-types" id="rq-types">
+        <button type="button" class="w-btn" data-type="rebuild">Request Rebuild</button>
+        <button type="button" class="w-btn" data-type="quote">Get a Quote</button>
+        <button type="button" class="w-btn" data-type="info">More Info</button>
+      </div>
+      <div id="rq-options">
+        <div class="config-lbl">Warranty</div>
+        <div class="warranty-btns" id="rq-warranty"></div>
+        <label class="rq-labor"><input type="checkbox" id="rq-labor"> <span>Add drop-off labor<span id="rq-labor-cost"></span>. Fluid and programming included.</span></label>
+        <div class="rq-est" id="rq-est">
+          <div><span>Subtotal</span><span id="rq-sub"></span></div>
+          <div><span>NC Sales Tax (7.25%)</span><span id="rq-tax"></span></div>
+          <div class="rq-tot"><span>Estimated Total</span><span id="rq-total"></span></div>
+        </div>
+      </div>
+      <div class="form-section-title">Your Information</div>
+      <div class="form-grid-2">
+        <div class="form-group"><label class="form-label" for="r-first">First Name <span class="req">*</span></label><input class="form-input" id="r-first" autocomplete="given-name"></div>
+        <div class="form-group"><label class="form-label" for="r-last">Last Name <span class="req">*</span></label><input class="form-input" id="r-last" autocomplete="family-name"></div>
+        <div class="form-group"><label class="form-label" for="r-phone">Phone <span class="req">*</span></label><input class="form-input" id="r-phone" type="tel" autocomplete="tel"></div>
+        <div class="form-group"><label class="form-label" for="r-email">Email <span class="req">*</span></label><input class="form-input" id="r-email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="form-section-title">Your Vehicle</div>
+      <div class="form-grid-2">
+        <div class="form-group"><label class="form-label" for="r-vehicle">Year / Make / Model <span class="req">*</span></label><input class="form-input" id="r-vehicle" placeholder="2021 Ford Mustang GT"></div>
+        <div class="form-group"><label class="form-label" for="r-miles">Mileage</label><input class="form-input" id="r-miles" inputmode="numeric" placeholder="45,000"></div>
+      </div>
+      <div class="form-group"><label class="form-label" for="r-vin">VIN <span class="req" id="r-vin-req">*</span></label><input class="form-input rq-vin" id="r-vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="vin-note">17 characters. Look on the driver's side dash, the door jamb sticker, or your registration.</div></div>
+      <div class="form-group"><label class="form-label" for="r-notes">Notes</label><textarea class="form-input" id="r-notes"></textarea></div>
+      <input class="rq-honey" id="r-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="rq-err" id="rq-err" role="alert"></div>
+      <button class="form-submit" id="rq-send" type="submit">SEND REQUEST</button>
+      <button class="rq-text" id="rq-text" type="button">TEXT IT TO US INSTEAD</button>
+    </div>
+  </form>
+  <div class="rq-done" id="rq-done" hidden>
+    <div class="success-title" id="rq-done-title" tabindex="-1"></div>
+    <div class="success-sub" id="rq-done-sub"></div>
+    <pre class="rq-pre" id="rq-pre"></pre>
+    <button type="button" class="btn-red" onclick="closeRequest()">BACK TO TRANSMISSIONS</button>
+  </div>
+</dialog>
+
+<script>
+// ===== SHOP SETTINGS: put your real info between the quotes =====
+const SHOP_EMAIL='';   // requests are emailed here
+const SHOP_PHONE='';   // 10 digits, must be able to receive texts
+// ================================================================
+const NC_TAX=0.0725;
+const transmissions=[
+  {id:'10r80', name:'Ford 10R80', brand:'ford',badge:'Ford 10-Speed',  badgeClass:'b-red', fits:'Mustang GT · F-150 · Expedition · Explorer',      desc:'Complete rebuild — fresh clutch packs, solenoids, seals, and filter. Tested before it ships.',base:3000},
+  {id:'10l80', name:'GM 10L80',  brand:'gm',  badge:'GM 10-Speed',    badgeClass:'b-gold',fits:'Camaro SS/ZL1 · Silverado · Colorado · Equinox',    desc:'Full rebuild on the GM 10-speed. Upgraded solenoids, clutch packs, and gasket set.',base:3000},
+  {id:'10l90', name:'GM 10L90',  brand:'gm',  badge:'GM 10-Speed HD', badgeClass:'b-gold',fits:'Camaro ZL1 · CT4/CT5-V · High-Performance GM',      desc:'Heavy-duty 10-speed rebuild rated for higher torque applications.',base:3200},
+  {id:'10r140',name:'Ford 10R140',brand:'ford',badge:'Ford Heavy Duty',badgeClass:'b-red', fits:'F-250 · F-350 · Super Duty · Power Stroke Diesel',  desc:'Heavy-duty 10-speed for Super Duty trucks and diesel applications.',base:3800,from:true},
+  {id:'6l80',  name:'GM 6L80',   brand:'gm',  badge:'GM 6-Speed',     badgeClass:'b-gold',fits:'Silverado · Sierra · Tahoe · Yukon · CTS · Camaro', desc:'Full rebuild with updated clutch packs, valve body, and seals.',base:2600},
+  {id:'8f35',  name:'Ford 8F35', brand:'ford',badge:'Ford 8-Speed',   badgeClass:'b-red', fits:'Escape · Edge · Fusion · Bronco Sport · EcoSport',  desc:'8-speed rebuild for Ford FWD/AWD. Complete teardown to factory spec.',base:4800},
+  {id:'8l90',  name:'GM 8L90',   brand:'gm',  badge:'GM 8-Speed',     badgeClass:'b-gold',fits:'Corvette · Camaro · Silverado · Sierra · CT6',      desc:'Premium GM 8-speed. Restored with upgraded internals and fresh solenoids.',base:3500},
+];
+const prodState={};
+transmissions.forEach(t=>{prodState[t.id]={base:t.base,warranty:0,labor:false}});
+const fmt=n=>n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function buildCards(){
+  const grid=document.getElementById('shop-grid');
+  let html=transmissions.map(t=>`
+    <div class="prod-card" data-cat="${t.brand}">
+      <div class="prod-card-img" style="background:linear-gradient(135deg,#1a1a1a,${t.brand==='ford'?'#2a1010':'#0f1a10'},#0f0f0f)"><div class="pic-name" aria-hidden="true">${t.name.split(' ')[1]}</div><span class="prod-badge ${t.badgeClass}">${t.badge}</span></div>
+      <div class="prod-body">
+        <div class="prod-name">${t.name}</div>
+        <div class="prod-fits">${t.fits}</div>
+        <div class="prod-desc">${t.desc}</div>
+        <div class="prod-price">${t.from?'From ':''}$${t.base.toLocaleString()} <sub>base · 6-month / 6k mile warranty · +tax</sub></div>
+        <div class="config-section">
+          <div class="config-lbl">Warranty</div>
+          <div class="warranty-btns" id="w-${t.id}">
+            <button class="w-btn sel" data-w="0" onclick="setW('${t.id}',0)">6/6<span class="w-sub">Included</span></button>
+            <button class="w-btn" data-w="500" onclick="setW('${t.id}',500)">12/12<span class="w-sub">${t.from?'Upgrade':'+$500'}</span></button>
+            <button class="w-btn" data-w="1000" onclick="setW('${t.id}',1000)">24/24<span class="w-sub">${t.from?'Upgrade':'+$1,000'}</span></button>
+            <button class="w-btn" data-w="1500" onclick="setW('${t.id}',1500)">36/36<span class="w-sub">${t.from?'Upgrade':'+$1,500'}</span></button>
+          </div>
+          <div class="config-lbl">Installation</div>
+          <div class="labor-row" id="labor-${t.id}" onclick="toggleLabor('${t.id}')">
+            <div class="chk"><span class="chk-mark">✓</span></div>
+            <div><div class="labor-info-title">Add Drop-Off Labor</div><div class="labor-info-desc">We pull and install on-site. Fluid &amp; programming included.</div><div class="labor-price-tag">${t.from?'Quoted per truck':'+ $750'}</div></div>
+          </div>
+          <div class="total-row">
+            <div><div class="total-lbl">${t.from?'Starting price (before tax &amp; options)':'Subtotal (before tax)'}</div><div class="total-val" id="total-${t.id}">${t.from?'From ':''}$${t.base.toLocaleString()}</div></div>
+          </div>
+          <div class="card-btns">
+            <button class="add-btn" onclick="openRequest('${t.id}','rebuild')">REQUEST THIS REBUILD</button>
+            <button class="sm-btn" onclick="openRequest('${t.id}','quote')">GET A QUOTE</button>
+            <button class="sm-btn" onclick="openRequest('${t.id}','info')">MORE INFO</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  html+=`
+    <div class="prod-card perf-card" data-cat="performance">
+      <div class="prod-card-img" style="background:linear-gradient(135deg,#1a0505,#2a0808,#0f0000)"><div class="pic-name" aria-hidden="true" style="color:var(--red2)">HIGH-HP</div><span class="prod-badge b-red">Custom Build</span></div>
+      <div class="prod-body">
+        <div class="prod-name">Performance Build</div>
+        <div class="prod-fits" style="color:var(--red2)">Any Unit · High-HP · Drag · Road Course · Street</div>
+        <div class="prod-desc">High-HP builds spec'd to your exact power goals. Every performance build is quoted individually.</div>
+        <div style="background:rgba(192,57,43,0.08);border:1px solid rgba(192,57,43,0.2);padding:.75rem;margin-top:.4rem">
+          <div style="font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--red2);font-weight:700;margin-bottom:.2rem">What we need to quote you</div>
+          <div style="font-size:.7rem;color:var(--muted);line-height:1.55">Vehicle · Engine &amp; power output · Use case · Any existing mods</div>
+        </div>
+        <button class="perf-cta-btn" onclick="openRequest('perf','quote')">REQUEST PERFORMANCE QUOTE →</button>
+      </div>
+    </div>`;
+  grid.innerHTML=html;
+}
+
+function setW(id,price){prodState[id].warranty=price;syncOptions(id);}
+function toggleLabor(id){prodState[id].labor=!prodState[id].labor;syncOptions(id);}
+function subtotalOf(id){const s=prodState[id];return s.base+s.warranty+(s.labor?750:0);}
+// Keeps the card and the open request form showing the same options
+function syncOptions(id){
+  const s=prodState[id];
+  document.querySelectorAll('#w-'+CSS.escape(id)+' .w-btn,#rq-warranty .w-btn').forEach(b=>b.classList.toggle('sel',+b.dataset.w===s.warranty));
+  $('labor-'+id).classList.toggle('on',s.labor);
+  const q=!!transmissions.find(t=>t.id===id).from;
+  if(!q)$('total-'+id).textContent='$'+subtotalOf(id).toLocaleString();
+  $('rq-est').hidden=q;$('rq-labor-cost').textContent=q?'':' (+$750)';
+  document.querySelectorAll('#rq-warranty .w-sub').forEach((e,i)=>e.textContent=q&&i?'Upgrade':['Included','+$500','+$1,000','+$1,500'][i]);
+  const sub=subtotalOf(id),tax=Math.round(sub*NC_TAX*100)/100;
+  $('rq-labor').checked=s.labor;
+  $('rq-sub').textContent='$'+fmt(sub);$('rq-tax').textContent='$'+fmt(tax);$('rq-total').textContent='$'+fmt(sub+tax);
+}
+
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+const W_LABELS={0:'6-Month / 6k Mile (included)',500:'12-Month / 12k Mile',1000:'24-Month / 24k Mile',1500:'36-Month / 36k Mile'};
+const TYPES={rebuild:'Rebuild Request',quote:'Quote Request',info:'Info Request'};
+const goodEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const goodPhone=p=>p.replace(/\D/g,'').length>=10;
+let rq={id:null,type:'rebuild'};
+
+function openRequest(id,type){
+  const t=transmissions.find(x=>x.id===id);
+  rq.id=id;
+  $('rq-form').hidden=false;$('rq-done').hidden=true;$('rq-err').textContent='';
+  document.querySelectorAll('#rq .bad').forEach(e=>e.classList.remove('bad'));
+  $('rq-title').textContent=t?t.name:'Performance Build';
+  $('rq-options').hidden=!t;
+  $('r-notes').placeholder=t?'Symptoms, codes, questions...':'Engine and power output, how you use it, existing mods...';
+  if(t)syncOptions(id);
+  setType(type);
+  $('rq').showModal();$('rq').scrollTop=0;
+}
+function closeRequest(){$('rq').close();}
+function setType(type){
+  rq.type=type;
+  document.querySelectorAll('#rq-types .w-btn').forEach(b=>{const on=b.dataset.type===type;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);});
+  $('rq-tag').textContent=TYPES[type];
+  $('r-vin-req').textContent=type==='info'?'(optional)':'*';
+}
+function checkRequest(){
+  const bad=[];
+  const need=(id,ok,msg)=>{$(id).classList.toggle('bad',!ok);if(!ok)bad.push([id,msg]);};
+  need('r-first',val('r-first'),'your first name');
+  need('r-last',val('r-last'),'your last name');
+  need('r-phone',goodPhone(val('r-phone')),'a 10-digit phone number');
+  need('r-email',goodEmail(val('r-email')),'a valid email');
+  need('r-vehicle',val('r-vehicle'),'your year, make and model');
+  const vin=val('r-vin').toUpperCase();
+  need('r-vin',(rq.type==='info'&&!vin)||/^[A-HJ-NPR-Z0-9]{17}$/.test(vin),'a 17-character VIN (VINs never use I, O or Q)');
+  $('rq-err').textContent=bad.length?'Please enter '+bad.map(b=>b[1]).join(', ')+'.':'';
+  if(bad.length)$(bad[0][0]).focus();
+  return !bad.length;
+}
+function requestData(){
+  const t=transmissions.find(x=>x.id===rq.id),d={Request:TYPES[rq.type],Transmission:t?t.name:'Performance Build'};
+  if(t){
+    const s=prodState[t.id],sub=subtotalOf(t.id);
+    d.Warranty=W_LABELS[s.warranty];
+    d.Installation=s.labor?'Drop-off labor'+(t.from?'':' (+$750)'):'Unit only';
+    d['Estimated total']=t.from?'Starts at $'+t.base.toLocaleString()+', needs a quote':'$'+fmt(sub+Math.round(sub*NC_TAX*100)/100)+' with tax';
+  }
+  d.Name=val('r-first')+' '+val('r-last');d.Phone=val('r-phone');d.email=val('r-email');
+  d.Vehicle=val('r-vehicle');d.Mileage=val('r-miles')||'Not given';d.VIN=val('r-vin').toUpperCase()||'Not given';d.Notes=val('r-notes')||'None';
+  return d;
+}
+const asText=d=>Object.entries(d).map(([k,v])=>(k==='email'?'Email':k)+': '+v).join('\n');
+// Emails the shop through formsubmit.co. Throws if it was not accepted.
+async function sendEmail(data,subject){
+  const r=await fetch('https://formsubmit.co/ajax/'+SHOP_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:subject,_template:'table'})});
+  const j=await r.json();
+  if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'Not accepted');
+}
+function showDone(title,sub,text){
+  $('rq-form').hidden=true;$('rq-done').hidden=false;
+  $('rq-done-title').textContent=title;$('rq-done-sub').textContent=sub;$('rq-pre').textContent=text;
+  $('rq').scrollTop=0;$('rq-done-title').focus();
+}
+$('rq-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if($('r-honey').value||!checkRequest())return;
+  const d=requestData(),btn=$('rq-send');
+  if(!SHOP_EMAIL){showDone('Test Only: Not Sent','No shop email is set up yet. This is what the shop would receive:',asText(d));return;}
+  btn.disabled=true;btn.textContent='SENDING...';
+  try{
+    await sendEmail(d,d.Request+': '+d.Transmission+' - '+d.Name);
+    showDone('Request Sent',"Thanks, "+val('r-first')+". We'll contact you to go over it. Here's what you sent:",asText(d));
+  }catch(err){
+    console.error(err);
+    $('rq-err').textContent="That didn't go through. Please try again"+(SHOP_PHONE?', or text it to us with the button below.':'.');
+  }
+  btn.disabled=false;btn.textContent='SEND REQUEST';
+});
+$('rq-text').addEventListener('click',()=>{
+  if(checkRequest())location.href='sms:+1'+SHOP_PHONE.replace(/\D/g,'').slice(-10)+'?&body='+encodeURIComponent(asText(requestData()));
+});
+$('rq-types').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setType(b.dataset.type);});
+$('rq-labor').addEventListener('change',e=>{prodState[rq.id].labor=e.target.checked;syncOptions(rq.id);});
+$('rq-warranty').innerHTML=[['6/6','Included',0],['12/12','+$500',500],['24/24','+$1,000',1000],['36/36','+$1,500',1500]].map(w=>`<button type="button" class="w-btn" data-w="${w[2]}" onclick="setW(rq.id,${w[2]})">${w[0]}<span class="w-sub">${w[1]}</span></button>`).join('');
+
+async function sendContact(){
+  const msg=$('c-err'),btn=$('c-send');
+  if(!val('c-first')||!val('c-msg')||!(goodEmail(val('c-email'))||goodPhone(val('c-phone')))){msg.textContent='Please enter your first name, a message, and an email or phone number.';return;}
+  if(!SHOP_EMAIL){msg.textContent='Test only: not sent. No shop email is set up yet.';return;}
+  msg.textContent='';btn.disabled=true;btn.textContent='SENDING...';
+  const name=(val('c-first')+' '+val('c-last')).trim();
+  try{
+    await sendEmail({Name:name,Phone:val('c-phone')||'Not given',...(val('c-email')?{email:val('c-email')}:{}),Vehicle:val('c-vehicle')||'Not given',Message:val('c-msg')},'Website message - '+name);
+    msg.textContent='Message sent. We\'ll get back to you.';$('c-msg').value='';
+  }catch(err){console.error(err);msg.textContent="That didn't go through. Please try again.";}
+  btn.disabled=false;btn.textContent='SEND MESSAGE';
+}
+$('test-bar').hidden=!!SHOP_EMAIL;
+$('rq-text').hidden=!SHOP_PHONE;
+if(SHOP_EMAIL)document.querySelectorAll('.js-email').forEach(e=>e.textContent=SHOP_EMAIL);
+if(SHOP_PHONE){const p=SHOP_PHONE.replace(/\D/g,'').slice(-10);document.querySelectorAll('.js-phone').forEach(e=>e.textContent=`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`);}
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const n=document.getElementById('nav-'+p);if(n)n.classList.add('active');
+  window.scrollTo(0,0);
+}
+function filterShop(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.prod-card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none'});
+}
+buildCards();
+</script>
+</body>
+</html>
